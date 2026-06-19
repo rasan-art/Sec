@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northvale Digital Campus</title>
+<style>
+  html,body{margin:0;height:100%;background:#F7F4ED}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:none}
+  iframe.active{display:block}
+</style>
+</head>
+<body>
+  <iframe id="loginFrame" class="active" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Northvale Digital Campus — Sign in&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  :root{
+    --ink:#102A2E;
+    --teal:#0F5257;
+    --teal-deep:#0A3A3E;
+    --amber:#E8A23D;
+    --amber-soft:#F3D9A8;
+    --paper:#F7F4ED;
+    --line:#E4DECF;
+    --muted:#6B7A78;
+    --white:#FFFFFF;
+    --err:#C0492F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:&#x27;Inter&#x27;,system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- Left brand panel ---------- */
+  .brand{
+    position:relative;
+    background:
+      radial-gradient(120% 90% at 15% 10%, #14686E 0%, transparent 55%),
+      linear-gradient(160deg, var(--teal) 0%, var(--teal-deep) 100%);
+    color:#EAF3F1;
+    padding:54px 56px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow:hidden;
+  }
+  /* subtle academic grid motif */
+  .brand::after{
+    content:&quot;&quot;;
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(120% 80% at 70% 30%, #000 0%, transparent 75%);
+    pointer-events:none;
+  }
+  .logo{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+  .crest{
+    width:42px;height:42px;border-radius:11px;
+    background:var(--amber);
+    display:grid;place-items:center;
+    color:var(--teal-deep);font-family:&#x27;Fraunces&#x27;,serif;font-weight:600;font-size:22px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .logo b{font-weight:600;font-size:18px;letter-spacing:.2px}
+  .logo span{display:block;font-size:12px;color:#9FC2BF;letter-spacing:.5px}
+
+  .hero{position:relative;z-index:1;max-width:440px}
+  .eyebrow{
+    font-size:12px;letter-spacing:2.5px;text-transform:uppercase;
+    color:var(--amber-soft);margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:&#x27;Fraunces&#x27;,serif;
+    font-weight:500;
+    font-size:46px;
+    line-height:1.08;
+    letter-spacing:-.5px;
+    margin-bottom:18px;
+  }
+  .hero h1 em{font-style:italic;color:var(--amber)}
+  .hero p{color:#BCD4D1;font-size:15px;line-height:1.6;max-width:380px}
+
+  .stats{display:flex;gap:34px;position:relative;z-index:1}
+  .stat .n{font-family:&#x27;Fraunces&#x27;,serif;font-size:30px;font-weight:500;color:var(--white)}
+  .stat .l{font-size:12px;color:#9FC2BF;letter-spacing:.4px;margin-top:2px}
+
+  /* ---------- Right form panel ---------- */
+  .panel{
+    display:flex;align-items:center;justify-content:center;
+    padding:48px 40px;
+  }
+  .card{width:100%;max-width:392px}
+  .card &gt; .top{margin-bottom:26px}
+  .card .top h2{font-family:&#x27;Fraunces&#x27;,serif;font-weight:500;font-size:27px;letter-spacing:-.3px}
+  .card .top p{color:var(--muted);font-size:14px;margin-top:6px}
+
+  /* role tabs */
+  .roles{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:6px;background:var(--white);border:1px solid var(--line);
+    padding:5px;border-radius:13px;margin-bottom:24px;
+  }
+  .roles button{
+    font-family:inherit;font-size:13px;font-weight:500;
+    border:0;background:transparent;color:var(--muted);
+    padding:9px 4px;border-radius:9px;cursor:pointer;transition:.18s;
+  }
+  .roles button[aria-selected=&quot;true&quot;]{background:var(--teal);color:var(--white)}
+
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:500;margin-bottom:7px}
+  .field .wrap{position:relative}
+  .field input{
+    width:100%;font-family:inherit;font-size:14px;color:var(--ink);
+    padding:13px 14px;background:var(--white);
+    border:1px solid var(--line);border-radius:11px;transition:.16s;
+  }
+  .field input::placeholder{color:#A9B3B1}
+  .field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,82,87,.12)}
+  .field input.bad{border-color:var(--err);box-shadow:0 0 0 3px rgba(192,73,47,.1)}
+  .peek{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    border:0;background:transparent;cursor:pointer;color:var(--muted);
+    font-size:12px;font-weight:500;padding:6px 8px;border-radius:8px;
+  }
+  .peek:hover{color:var(--teal)}
+  .err-msg{color:var(--err);font-size:12px;margin-top:6px;display:none}
+  .err-msg.show{display:block}
+
+  .row{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}
+  .remember{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
+  .remember input{width:15px;height:15px;accent-color:var(--teal)}
+  .forgot{font-size:13px;color:var(--teal);text-decoration:none;font-weight:500}
+  .forgot:hover{text-decoration:underline}
+
+  .submit{
+    width:100%;font-family:inherit;font-size:15px;font-weight:600;
+    color:var(--white);background:var(--teal);
+    border:0;border-radius:11px;padding:14px;cursor:pointer;transition:.18s;
+  }
+  .submit:hover{background:var(--teal-deep)}
+  .submit:active{transform:translateY(1px)}
+
+  .hr{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px;margin:22px 0}
+  .hr::before,.hr::after{content:&quot;&quot;;flex:1;height:1px;background:var(--line)}
+
+  .sso{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+    font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);
+    background:var(--white);border:1px solid var(--line);border-radius:11px;
+    padding:12px;cursor:pointer;transition:.16s;
+  }
+  .sso:hover{border-color:var(--teal);background:#FCFBF7}
+
+  .foot{margin-top:26px;text-align:center;font-size:12px;color:var(--muted)}
+  .foot a{color:var(--teal);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#EAF3F1;padding:13px 20px;border-radius:11px;
+    font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr}
+    .brand{display:none}
+    .panel{padding:40px 22px}
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;shell&quot;&gt;
+    &lt;!-- Brand side --&gt;
+    &lt;aside class=&quot;brand&quot;&gt;
+      &lt;div class=&quot;logo&quot;&gt;
+        &lt;div class=&quot;crest&quot;&gt;N&lt;/div&gt;
+        &lt;div&gt;&lt;b&gt;Northvale&lt;/b&gt;&lt;span&gt;DIGITAL CAMPUS&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;hero&quot;&gt;
+        &lt;div class=&quot;eyebrow&quot;&gt;Student &amp;amp; Staff Portal&lt;/div&gt;
+        &lt;h1&gt;Your whole campus, in &lt;em&gt;one&lt;/em&gt; place.&lt;/h1&gt;
+        &lt;p&gt;Attendance, timetables, assignments, results and fees — connected across every department, updated in real time.&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;stats&quot;&gt;
+        &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;n&quot;&gt;18k&lt;/div&gt;&lt;div class=&quot;l&quot;&gt;Students enrolled&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;n&quot;&gt;42&lt;/div&gt;&lt;div class=&quot;l&quot;&gt;Departments&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;n&quot;&gt;99.9%&lt;/div&gt;&lt;div class=&quot;l&quot;&gt;Uptime&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+
+    &lt;!-- Form side --&gt;
+    &lt;main class=&quot;panel&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;top&quot;&gt;
+          &lt;h2&gt;Sign in&lt;/h2&gt;
+          &lt;p&gt;Choose your role and enter your credentials.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;roles&quot; role=&quot;tablist&quot; aria-label=&quot;Login role&quot;&gt;
+          &lt;button role=&quot;tab&quot; aria-selected=&quot;true&quot; data-role=&quot;Student&quot;&gt;Student&lt;/button&gt;
+          &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; data-role=&quot;Faculty&quot;&gt;Faculty&lt;/button&gt;
+          &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; data-role=&quot;Parent&quot;&gt;Parent&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;form id=&quot;loginForm&quot; novalidate&gt;
+          &lt;div class=&quot;field&quot;&gt;
+            &lt;label for=&quot;userid&quot; id=&quot;useridLabel&quot;&gt;Student ID&lt;/label&gt;
+            &lt;div class=&quot;wrap&quot;&gt;
+              &lt;input id=&quot;userid&quot; type=&quot;text&quot; placeholder=&quot;e.g. NV2026-04817&quot; autocomplete=&quot;username&quot;&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;err-msg&quot; id=&quot;useridErr&quot;&gt;Enter your ID to continue.&lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;field&quot;&gt;
+            &lt;label for=&quot;pwd&quot;&gt;Password&lt;/label&gt;
+            &lt;div class=&quot;wrap&quot;&gt;
+              &lt;input id=&quot;pwd&quot; type=&quot;password&quot; placeholder=&quot;Enter your password&quot; autocomplete=&quot;current-password&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;peek&quot; id=&quot;peek&quot;&gt;Show&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;err-msg&quot; id=&quot;pwdErr&quot;&gt;Password must be at least 6 characters.&lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;row&quot;&gt;
+            &lt;label class=&quot;remember&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;remember&quot;&gt; Keep me signed in&lt;/label&gt;
+            &lt;a class=&quot;forgot&quot; href=&quot;#&quot; id=&quot;forgot&quot;&gt;Forgot password?&lt;/a&gt;
+          &lt;/div&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;submit&quot;&gt;Sign in to portal&lt;/button&gt;
+
+          &lt;div class=&quot;hr&quot;&gt;or&lt;/div&gt;
+          &lt;button type=&quot;button&quot; class=&quot;sso&quot; id=&quot;sso&quot;&gt;
+            &lt;svg width=&quot;17&quot; height=&quot;17&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M12 2 3 6v6c0 5 3.8 8.4 9 10 5.2-1.6 9-5 9-10V6l-9-4Z&quot; stroke=&quot;#0F5257&quot; stroke-width=&quot;1.6&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;
+            Continue with Institution SSO
+          &lt;/button&gt;
+        &lt;/form&gt;
+
+        &lt;div class=&quot;foot&quot;&gt;
+          New here? &lt;a href=&quot;#&quot; id=&quot;enroll&quot;&gt;Activate your account&lt;/a&gt; · &lt;a href=&quot;#&quot; id=&quot;help&quot;&gt;Need help?&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const idLabels = {
+    Student: [&quot;Student ID&quot;, &quot;e.g. NV2026-04817&quot;],
+    Faculty: [&quot;Staff ID / Email&quot;, &quot;e.g. j.rivera@northvale.edu&quot;],
+    Parent:  [&quot;Registered email / phone&quot;, &quot;e.g. parent@email.com&quot;]
+  };
+  const tabs = document.querySelectorAll(&#x27;.roles button&#x27;);
+  const label = document.getElementById(&#x27;useridLabel&#x27;);
+  const userid = document.getElementById(&#x27;userid&#x27;);
+  let role = &quot;Student&quot;;
+
+  tabs.forEach(t =&gt; t.addEventListener(&#x27;click&#x27;, () =&gt; {
+    tabs.forEach(x =&gt; x.setAttribute(&#x27;aria-selected&#x27;,&#x27;false&#x27;));
+    t.setAttribute(&#x27;aria-selected&#x27;,&#x27;true&#x27;);
+    role = t.dataset.role;
+    label.textContent = idLabels[role][0];
+    userid.placeholder = idLabels[role][1];
+    userid.classList.remove(&#x27;bad&#x27;); document.getElementById(&#x27;useridErr&#x27;).classList.remove(&#x27;show&#x27;);
+  }));
+
+  // show / hide password
+  const pwd = document.getElementById(&#x27;pwd&#x27;);
+  document.getElementById(&#x27;peek&#x27;).addEventListener(&#x27;click&#x27;, e =&gt; {
+    const showing = pwd.type === &#x27;text&#x27;;
+    pwd.type = showing ? &#x27;password&#x27; : &#x27;text&#x27;;
+    e.target.textContent = showing ? &#x27;Show&#x27; : &#x27;Hide&#x27;;
+  });
+
+  // toast helper
+  const toast = document.getElementById(&#x27;toast&#x27;);
+  let toastTimer;
+  function notify(msg){
+    toast.textContent = msg; toast.classList.add(&#x27;show&#x27;);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() =&gt; toast.classList.remove(&#x27;show&#x27;), 2600);
+  }
+
+  // validation + submit
+  document.getElementById(&#x27;loginForm&#x27;).addEventListener(&#x27;submit&#x27;, e =&gt; {
+    e.preventDefault();
+    let ok = true;
+    const idErr = document.getElementById(&#x27;useridErr&#x27;);
+    const pwErr = document.getElementById(&#x27;pwdErr&#x27;);
+
+    if(!userid.value.trim()){ userid.classList.add(&#x27;bad&#x27;); idErr.classList.add(&#x27;show&#x27;); ok=false; }
+    else { userid.classList.remove(&#x27;bad&#x27;); idErr.classList.remove(&#x27;show&#x27;); }
+
+    if(pwd.value.length &lt; 6){ pwd.classList.add(&#x27;bad&#x27;); pwErr.classList.add(&#x27;show&#x27;); ok=false; }
+    else { pwd.classList.remove(&#x27;bad&#x27;); pwErr.classList.remove(&#x27;show&#x27;); }
+
+    if(ok){
+      notify(`Signing in as ${role}…`);
+      setTimeout(() =&gt; { window.parent.postMessage(&#x27;login-success&#x27;,&#x27;*&#x27;); }, 800);
+    }
+  });
+
+  [&#x27;forgot&#x27;,&#x27;enroll&#x27;,&#x27;help&#x27;,&#x27;sso&#x27;].forEach(id =&gt; {
+    document.getElementById(id).addEventListener(&#x27;click&#x27;, e =&gt; {
+      e.preventDefault();
+      notify(&#x27;This is a front-end demo — that link is not wired up.&#x27;);
+    });
+  });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  <iframe id="dashFrame" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Northvale Digital Campus — Dashboard&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  :root{
+    --ink:#102A2E;--teal:#0F5257;--teal-deep:#0A3A3E;--amber:#E8A23D;
+    --amber-soft:#F3D9A8;--paper:#F7F4ED;--line:#E4DECF;--muted:#6B7A78;
+    --white:#FFFFFF;--err:#C0492F;--ok:#2E7D5B;--card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:&#x27;Inter&#x27;,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  .app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+
+  /* ---------- Sidebar ---------- */
+  .side{
+    background:linear-gradient(170deg,var(--teal) 0%,var(--teal-deep) 100%);
+    color:#D7E7E4;padding:24px 18px;display:flex;flex-direction:column;
+    position:sticky;top:0;height:100vh;
+  }
+  .logo{display:flex;align-items:center;gap:11px;padding:6px 8px 22px}
+  .crest{width:38px;height:38px;border-radius:10px;background:var(--amber);display:grid;place-items:center;color:var(--teal-deep);font-family:&#x27;Fraunces&#x27;,serif;font-weight:600;font-size:20px}
+  .logo b{font-weight:600;font-size:16px;color:#fff}
+  .logo span{display:block;font-size:11px;color:#9FC2BF;letter-spacing:.5px}
+  .nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+  .nav button{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    font-family:inherit;font-size:14px;color:#BFD6D3;background:transparent;border:0;
+    padding:11px 13px;border-radius:10px;cursor:pointer;transition:.16s;
+  }
+  .nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+  .nav button.active{background:var(--amber);color:var(--teal-deep);font-weight:500}
+  .nav svg{width:18px;height:18px;flex-shrink:0}
+  .side .me{margin-top:auto;display:flex;align-items:center;gap:11px;padding:12px 10px;border-top:1px solid rgba(255,255,255,.1)}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--amber-soft);color:var(--teal-deep);display:grid;place-items:center;font-weight:600;font-size:14px}
+  .me .info b{display:block;font-size:13px;color:#fff;font-weight:500}
+  .me .info span{font-size:11px;color:#9FC2BF}
+
+  /* ---------- Main ---------- */
+  .main{padding:26px 34px 48px;overflow-x:hidden}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+  .topbar h1{font-family:&#x27;Fraunces&#x27;,serif;font-weight:500;font-size:26px;letter-spacing:-.3px}
+  .topbar p{color:var(--muted);font-size:13px;margin-top:3px}
+  .topbar .actions{display:flex;gap:10px;align-items:center}
+  .bell{width:40px;height:40px;border-radius:11px;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;position:relative}
+  .bell::after{content:&quot;&quot;;position:absolute;top:11px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+  .term{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer}
+
+  .view{display:none;animation:fade .25s ease}
+  .view.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* cards */
+  .grid{display:grid;gap:16px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1.6fr 1fr}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h3{font-size:13px;font-weight:600;letter-spacing:.2px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+  .card h3 a{font-size:12px;color:var(--teal);font-weight:500}
+
+  .stat .k{font-size:12px;color:var(--muted);letter-spacing:.3px}
+  .stat .v{font-family:&#x27;Fraunces&#x27;,serif;font-size:34px;font-weight:500;margin:6px 0 2px}
+  .stat .d{font-size:12px;font-weight:500}
+  .stat .d.up{color:var(--ok)} .stat .d.down{color:var(--err)}
+  .stat .ic{width:38px;height:38px;border-radius:11px;background:#EAF2F0;display:grid;place-items:center;float:right;color:var(--teal)}
+
+  /* progress ring via conic */
+  .ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;margin:4px auto 0}
+  .ring .inner{width:86px;height:86px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+  .ring .inner b{font-family:&#x27;Fraunces&#x27;,serif;font-size:26px;font-weight:500;display:block}
+  .ring .inner span{font-size:11px;color:var(--muted)}
+
+  /* timeline list */
+  .tl{display:flex;flex-direction:column}
+  .tl .it{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .tl .it:last-child{border-bottom:0}
+  .tl .time{font-size:12px;color:var(--muted);width:62px;flex-shrink:0;padding-top:2px}
+  .tl .bar{width:3px;border-radius:3px;background:var(--teal)}
+  .tl .it.amber .bar{background:var(--amber)}
+  .tl .body b{font-size:14px;font-weight:500;display:block}
+  .tl .body span{font-size:12px;color:var(--muted)}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.3px;padding:0 12px 12px}
+  td{padding:13px 12px;border-top:1px solid var(--line)}
+  tr td:first-child,tr th:first-child{padding-left:4px}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+  .pill.ok{background:#E3F2EA;color:var(--ok)}
+  .pill.warn{background:#FBEAD2;color:#9A6512}
+  .pill.late{background:#F7E2DC;color:var(--err)}
+  .pill.done{background:#EAF2F0;color:var(--teal)}
+  .grade{font-family:&#x27;Fraunces&#x27;,serif;font-weight:600;font-size:16px}
+
+  /* timetable grid */
+  .week{display:grid;grid-template-columns:70px repeat(5,1fr);gap:8px}
+  .week .h{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding:6px 0}
+  .week .slot{font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+  .week .cls{border-radius:11px;padding:10px;font-size:12px;line-height:1.35;min-height:58px;border:1px solid var(--line)}
+  .week .cls b{display:block;font-weight:600;font-size:12px;margin-bottom:2px}
+  .week .cls span{color:var(--muted)}
+  .c-teal{background:#E7F1EF;border-color:#CDE3DF!important}
+  .c-amber{background:#FBF1DD;border-color:#F0DDB6!important}
+  .c-rose{background:#F7E8E4;border-color:#EFD2C9!important}
+  .c-blue{background:#E6EDF3;border-color:#CFDDE9!important}
+  .c-empty{background:transparent;border:1px dashed var(--line)!important}
+
+  /* bars for attendance */
+  .bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding-top:8px}
+  .bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%}
+  .bars .track{flex:1;width:30px;background:#EFEDE4;border-radius:7px;display:flex;align-items:flex-end;overflow:hidden}
+  .bars .fill{width:100%;background:linear-gradient(var(--teal),var(--teal-deep));border-radius:7px}
+  .bars .lab{font-size:11px;color:var(--muted)}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#EAF3F1;padding:13px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .menu-btn{display:none}
+  @media(max-width:920px){
+    .app{grid-template-columns:1fr}
+    .side{position:fixed;left:0;top:0;z-index:20;width:248px;transform:translateX(-100%);transition:.25s}
+    .side.open{transform:none}
+    .menu-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--white);border:1px solid var(--line);cursor:pointer}
+    .g4{grid-template-columns:repeat(2,1fr)} .g3,.g2{grid-template-columns:1fr}
+    .main{padding:20px 18px 40px}
+    .week{font-size:10px}
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;app&quot;&gt;
+  &lt;!-- Sidebar --&gt;
+  &lt;aside class=&quot;side&quot; id=&quot;side&quot;&gt;
+    &lt;div class=&quot;logo&quot;&gt;&lt;div class=&quot;crest&quot;&gt;N&lt;/div&gt;&lt;div&gt;&lt;b&gt;Northvale&lt;/b&gt;&lt;span&gt;DIGITAL CAMPUS&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;nav class=&quot;nav&quot; id=&quot;nav&quot;&gt;
+      &lt;button class=&quot;active&quot; data-view=&quot;home&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;Dashboard&lt;/button&gt;
+      &lt;button data-view=&quot;time&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;4&quot; width=&quot;18&quot; height=&quot;17&quot; rx=&quot;2&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;path d=&quot;M3 9h18M8 2v4M16 2v4&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;Timetable&lt;/button&gt;
+      &lt;button data-view=&quot;attend&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M9 12.5 11 14.5 15.5 10M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;Attendance&lt;/button&gt;
+      &lt;button data-view=&quot;assign&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2Z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;Assignments&lt;/button&gt;
+      &lt;button data-view=&quot;results&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M4 20V10M10 20V4M16 20v-7M22 20H2&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;Results&lt;/button&gt;
+      &lt;button data-view=&quot;fees&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;5&quot; width=&quot;20&quot; height=&quot;14&quot; rx=&quot;2&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;path d=&quot;M2 10h20&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;Fees&lt;/button&gt;
+    &lt;/nav&gt;
+    &lt;div class=&quot;me&quot;&gt;&lt;div class=&quot;avatar&quot;&gt;AK&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;b&gt;Aanya Kapoor&lt;/b&gt;&lt;span&gt;NV2026-04817&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/aside&gt;
+
+  &lt;!-- Main --&gt;
+  &lt;main class=&quot;main&quot;&gt;
+    &lt;div class=&quot;topbar&quot;&gt;
+      &lt;div style=&quot;display:flex;align-items:center;gap:14px&quot;&gt;
+        &lt;button class=&quot;menu-btn&quot; id=&quot;menuBtn&quot;&gt;&lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M4 6h16M4 12h16M4 18h16&quot; stroke=&quot;#102A2E&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+        &lt;div&gt;&lt;h1 id=&quot;pageTitle&quot;&gt;Good morning, Aanya&lt;/h1&gt;&lt;p id=&quot;pageSub&quot;&gt;Tuesday, 19 June · Semester 4 · B.Tech Computer Science&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;actions&quot;&gt;&lt;div class=&quot;term&quot;&gt;Term: Spring 2026 ▾&lt;/div&gt;&lt;div class=&quot;bell&quot; id=&quot;bell&quot;&gt;&lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6ZM9.5 19a2.5 2.5 0 0 0 5 0&quot; stroke=&quot;#102A2E&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- HOME --&gt;
+    &lt;section class=&quot;view show&quot; id=&quot;home&quot;&gt;
+      &lt;div class=&quot;grid g4&quot; style=&quot;margin-bottom:16px&quot;&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;ic&quot;&gt;&lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M9 12.5 11 14.5 15.5 10M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class=&quot;k&quot;&gt;Attendance&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;91%&lt;/div&gt;&lt;div class=&quot;d up&quot;&gt;▲ 2% this month&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;ic&quot;&gt;&lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2Z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class=&quot;k&quot;&gt;Pending tasks&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;3&lt;/div&gt;&lt;div class=&quot;d down&quot;&gt;1 due tomorrow&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;ic&quot;&gt;&lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M4 20V10M10 20V4M16 20v-7&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class=&quot;k&quot;&gt;Current GPA&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;8.6&lt;/div&gt;&lt;div class=&quot;d up&quot;&gt;▲ 0.2 vs last sem&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;ic&quot;&gt;&lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;5&quot; width=&quot;20&quot; height=&quot;14&quot; rx=&quot;2&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class=&quot;k&quot;&gt;Fee balance&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;₹0&lt;/div&gt;&lt;div class=&quot;d up&quot;&gt;Fully paid&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;grid g2&quot;&gt;
+        &lt;div class=&quot;card&quot;&gt;
+          &lt;h3&gt;Today&#x27;s classes &lt;a href=&quot;#&quot; data-go=&quot;time&quot;&gt;Full timetable →&lt;/a&gt;&lt;/h3&gt;
+          &lt;div class=&quot;tl&quot;&gt;
+            &lt;div class=&quot;it&quot;&gt;&lt;div class=&quot;time&quot;&gt;09:00&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;body&quot;&gt;&lt;b&gt;Data Structures&lt;/b&gt;&lt;span&gt;Room CS-204 · Dr. Mehta&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;it amber&quot;&gt;&lt;div class=&quot;time&quot;&gt;11:00&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;body&quot;&gt;&lt;b&gt;Database Systems&lt;/b&gt;&lt;span&gt;Lab 3 · Prof. Rivera · Lab session&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;it&quot;&gt;&lt;div class=&quot;time&quot;&gt;13:30&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;body&quot;&gt;&lt;b&gt;Discrete Mathematics&lt;/b&gt;&lt;span&gt;Room M-110 · Dr. Saito&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;it&quot;&gt;&lt;div class=&quot;time&quot;&gt;15:00&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;body&quot;&gt;&lt;b&gt;Technical Communication&lt;/b&gt;&lt;span&gt;Room H-2 · Ms. Okafor&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;card&quot;&gt;
+          &lt;h3&gt;Overall attendance&lt;/h3&gt;
+          &lt;div class=&quot;ring&quot; id=&quot;ring&quot; style=&quot;background:conic-gradient(var(--teal) 0% 91%, #EFEDE4 91% 100%)&quot;&gt;
+            &lt;div class=&quot;inner&quot;&gt;&lt;div&gt;&lt;b&gt;91%&lt;/b&gt;&lt;span&gt;present&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;p style=&quot;text-align:center;font-size:12px;color:var(--muted);margin-top:12px&quot;&gt;Minimum required: 75% · You&#x27;re well above the line.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;card&quot; style=&quot;margin-top:16px&quot;&gt;
+        &lt;h3&gt;Announcements&lt;/h3&gt;
+        &lt;div class=&quot;tl&quot;&gt;
+          &lt;div class=&quot;it amber&quot;&gt;&lt;div class=&quot;time&quot;&gt;New&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;body&quot;&gt;&lt;b&gt;Mid-semester exam schedule published&lt;/b&gt;&lt;span&gt;Exams begin 8 July. Check the Results tab for your seating.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;it&quot;&gt;&lt;div class=&quot;time&quot;&gt;2d&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;body&quot;&gt;&lt;b&gt;Library hours extended&lt;/b&gt;&lt;span&gt;Open till 10 PM during exam season.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;it&quot;&gt;&lt;div class=&quot;time&quot;&gt;4d&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;body&quot;&gt;&lt;b&gt;Hackathon registrations open&lt;/b&gt;&lt;span&gt;Team sign-ups close Friday — register via Student Clubs.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- TIMETABLE --&gt;
+    &lt;section class=&quot;view&quot; id=&quot;time&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;h3&gt;Weekly timetable — Semester 4&lt;/h3&gt;
+        &lt;div class=&quot;week&quot;&gt;
+          &lt;div class=&quot;h&quot;&gt;&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Mon&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Tue&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Wed&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Thu&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Fri&lt;/div&gt;
+
+          &lt;div class=&quot;slot&quot;&gt;09:00&lt;/div&gt;
+          &lt;div class=&quot;cls c-teal&quot;&gt;&lt;b&gt;Data Structures&lt;/b&gt;&lt;span&gt;CS-204&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-teal&quot;&gt;&lt;b&gt;Data Structures&lt;/b&gt;&lt;span&gt;CS-204&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-blue&quot;&gt;&lt;b&gt;Operating Sys&lt;/b&gt;&lt;span&gt;CS-201&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-teal&quot;&gt;&lt;b&gt;Data Structures&lt;/b&gt;&lt;span&gt;CS-204&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-blue&quot;&gt;&lt;b&gt;Operating Sys&lt;/b&gt;&lt;span&gt;CS-201&lt;/span&gt;&lt;/div&gt;
+
+          &lt;div class=&quot;slot&quot;&gt;11:00&lt;/div&gt;
+          &lt;div class=&quot;cls c-rose&quot;&gt;&lt;b&gt;Discrete Math&lt;/b&gt;&lt;span&gt;M-110&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-amber&quot;&gt;&lt;b&gt;DB Systems (Lab)&lt;/b&gt;&lt;span&gt;Lab 3&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-rose&quot;&gt;&lt;b&gt;Discrete Math&lt;/b&gt;&lt;span&gt;M-110&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-amber&quot;&gt;&lt;b&gt;DB Systems&lt;/b&gt;&lt;span&gt;CS-110&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-empty&quot;&gt;&lt;/div&gt;
+
+          &lt;div class=&quot;slot&quot;&gt;13:30&lt;/div&gt;
+          &lt;div class=&quot;cls c-blue&quot;&gt;&lt;b&gt;Operating Sys&lt;/b&gt;&lt;span&gt;CS-201&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-rose&quot;&gt;&lt;b&gt;Discrete Math&lt;/b&gt;&lt;span&gt;M-110&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-amber&quot;&gt;&lt;b&gt;DB Systems&lt;/b&gt;&lt;span&gt;CS-110&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-empty&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-teal&quot;&gt;&lt;b&gt;DS Lab&lt;/b&gt;&lt;span&gt;Lab 1&lt;/span&gt;&lt;/div&gt;
+
+          &lt;div class=&quot;slot&quot;&gt;15:00&lt;/div&gt;
+          &lt;div class=&quot;cls c-empty&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-blue&quot;&gt;&lt;b&gt;Tech Comm&lt;/b&gt;&lt;span&gt;H-2&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-empty&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-blue&quot;&gt;&lt;b&gt;Tech Comm&lt;/b&gt;&lt;span&gt;H-2&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;cls c-empty&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ATTENDANCE --&gt;
+    &lt;section class=&quot;view&quot; id=&quot;attend&quot;&gt;
+      &lt;div class=&quot;grid g2&quot; style=&quot;margin-bottom:16px&quot;&gt;
+        &lt;div class=&quot;card&quot;&gt;
+          &lt;h3&gt;Attendance by subject&lt;/h3&gt;
+          &lt;table&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Attended&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;th&gt;%&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;&lt;td&gt;Data Structures&lt;/td&gt;&lt;td&gt;27&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;&lt;b&gt;96%&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill ok&quot;&gt;Safe&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;td&gt;Database Systems&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;td&gt;26&lt;/td&gt;&lt;td&gt;&lt;b&gt;85%&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill ok&quot;&gt;Safe&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;td&gt;Operating Systems&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;&lt;b&gt;80%&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill ok&quot;&gt;Safe&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;td&gt;Discrete Math&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;24&lt;/td&gt;&lt;td&gt;&lt;b&gt;75%&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill warn&quot;&gt;At limit&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;td&gt;Tech Communication&lt;/td&gt;&lt;td&gt;14&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;&lt;b&gt;70%&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill late&quot;&gt;Below 75%&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;card&quot;&gt;
+          &lt;h3&gt;Monthly trend&lt;/h3&gt;
+          &lt;div class=&quot;bars&quot;&gt;
+            &lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;height:82%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;lab&quot;&gt;Feb&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;height:88%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;lab&quot;&gt;Mar&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;height:79%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;lab&quot;&gt;Apr&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;height:90%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;lab&quot;&gt;May&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;height:91%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;lab&quot;&gt;Jun&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ASSIGNMENTS --&gt;
+    &lt;section class=&quot;view&quot; id=&quot;assign&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;h3&gt;Assignments &amp;amp; submissions&lt;/h3&gt;
+        &lt;table&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Due&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Binary tree traversal report&lt;/td&gt;&lt;td&gt;Data Structures&lt;/td&gt;&lt;td&gt;20 Jun&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill warn&quot;&gt;Due tomorrow&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Normalization exercise set&lt;/td&gt;&lt;td&gt;DB Systems&lt;/td&gt;&lt;td&gt;24 Jun&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill done&quot;&gt;In progress&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Process scheduling simulation&lt;/td&gt;&lt;td&gt;Operating Sys&lt;/td&gt;&lt;td&gt;28 Jun&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill done&quot;&gt;Not started&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Proof techniques worksheet&lt;/td&gt;&lt;td&gt;Discrete Math&lt;/td&gt;&lt;td&gt;12 Jun&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill ok&quot;&gt;Submitted&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Group presentation slides&lt;/td&gt;&lt;td&gt;Tech Comm&lt;/td&gt;&lt;td&gt;08 Jun&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill ok&quot;&gt;Graded · A&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- RESULTS --&gt;
+    &lt;section class=&quot;view&quot; id=&quot;results&quot;&gt;
+      &lt;div class=&quot;grid g3&quot; style=&quot;margin-bottom:16px&quot;&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;k&quot;&gt;Current GPA&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;8.6&lt;/div&gt;&lt;div class=&quot;d up&quot;&gt;Semester 4&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;k&quot;&gt;Cumulative CGPA&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;8.4&lt;/div&gt;&lt;div class=&quot;d up&quot;&gt;across 4 semesters&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;k&quot;&gt;Credits earned&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;86&lt;/div&gt;&lt;div class=&quot;d&quot;&gt;of 160 total&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;h3&gt;Semester 4 — internal results&lt;/h3&gt;
+        &lt;table&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Internal&lt;/th&gt;&lt;th&gt;Mid-sem&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Data Structures&lt;/td&gt;&lt;td&gt;28/30&lt;/td&gt;&lt;td&gt;44/50&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;grade&quot; style=&quot;color:var(--ok)&quot;&gt;A&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Database Systems&lt;/td&gt;&lt;td&gt;26/30&lt;/td&gt;&lt;td&gt;41/50&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;grade&quot; style=&quot;color:var(--ok)&quot;&gt;A&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Operating Systems&lt;/td&gt;&lt;td&gt;24/30&lt;/td&gt;&lt;td&gt;38/50&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;grade&quot; style=&quot;color:var(--teal)&quot;&gt;B+&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Discrete Math&lt;/td&gt;&lt;td&gt;27/30&lt;/td&gt;&lt;td&gt;46/50&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;grade&quot; style=&quot;color:var(--ok)&quot;&gt;A+&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Tech Communication&lt;/td&gt;&lt;td&gt;22/30&lt;/td&gt;&lt;td&gt;35/50&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;grade&quot; style=&quot;color:var(--teal)&quot;&gt;B&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- FEES --&gt;
+    &lt;section class=&quot;view&quot; id=&quot;fees&quot;&gt;
+      &lt;div class=&quot;grid g3&quot; style=&quot;margin-bottom:16px&quot;&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;k&quot;&gt;Total fee (Sem 4)&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;₹1.2L&lt;/div&gt;&lt;div class=&quot;d&quot;&gt;Tuition + lab&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;k&quot;&gt;Paid&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;₹1.2L&lt;/div&gt;&lt;div class=&quot;d up&quot;&gt;100% cleared&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;card stat&quot;&gt;&lt;div class=&quot;k&quot;&gt;Balance&lt;/div&gt;&lt;div class=&quot;v&quot;&gt;₹0&lt;/div&gt;&lt;div class=&quot;d up&quot;&gt;No dues&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;h3&gt;Payment history&lt;/h3&gt;
+        &lt;table&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Receipt&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;Amount&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;#RCP-4471&lt;/td&gt;&lt;td&gt;Tuition — Semester 4 (Instalment 2)&lt;/td&gt;&lt;td&gt;10 Apr 2026&lt;/td&gt;&lt;td&gt;₹60,000&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill ok&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;#RCP-4290&lt;/td&gt;&lt;td&gt;Tuition — Semester 4 (Instalment 1)&lt;/td&gt;&lt;td&gt;12 Jan 2026&lt;/td&gt;&lt;td&gt;₹50,000&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill ok&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;#RCP-4288&lt;/td&gt;&lt;td&gt;Laboratory &amp;amp; library fee&lt;/td&gt;&lt;td&gt;12 Jan 2026&lt;/td&gt;&lt;td&gt;₹10,000&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill ok&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const titles = {
+    home:[&quot;Good morning, Aanya&quot;,&quot;Tuesday, 19 June · Semester 4 · B.Tech Computer Science&quot;],
+    time:[&quot;Timetable&quot;,&quot;Your weekly class schedule&quot;],
+    attend:[&quot;Attendance&quot;,&quot;Subject-wise breakdown and trends&quot;],
+    assign:[&quot;Assignments&quot;,&quot;Track submissions and deadlines&quot;],
+    results:[&quot;Results&quot;,&quot;Grades, GPA and credits&quot;],
+    fees:[&quot;Fees&quot;,&quot;Payments, receipts and balance&quot;]
+  };
+  const nav = document.getElementById(&#x27;nav&#x27;);
+  const views = document.querySelectorAll(&#x27;.view&#x27;);
+  const navBtns = document.querySelectorAll(&#x27;.nav button&#x27;);
+
+  function go(view){
+    views.forEach(v=&gt;v.classList.toggle(&#x27;show&#x27;, v.id===view));
+    navBtns.forEach(b=&gt;b.classList.toggle(&#x27;active&#x27;, b.dataset.view===view));
+    document.getElementById(&#x27;pageTitle&#x27;).textContent = titles[view][0];
+    document.getElementById(&#x27;pageSub&#x27;).textContent = titles[view][1];
+    document.getElementById(&#x27;side&#x27;).classList.remove(&#x27;open&#x27;);
+    window.scrollTo({top:0,behavior:&#x27;smooth&#x27;});
+  }
+  navBtns.forEach(b=&gt;b.addEventListener(&#x27;click&#x27;,()=&gt;go(b.dataset.view)));
+  document.querySelectorAll(&#x27;[data-go]&#x27;).forEach(a=&gt;a.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();go(a.dataset.go)}));
+
+  // mobile menu
+  document.getElementById(&#x27;menuBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;document.getElementById(&#x27;side&#x27;).classList.toggle(&#x27;open&#x27;));
+
+  // toast
+  const toast=document.getElementById(&#x27;toast&#x27;);let t;
+  function notify(m){toast.textContent=m;toast.classList.add(&#x27;show&#x27;);clearTimeout(t);t=setTimeout(()=&gt;toast.classList.remove(&#x27;show&#x27;),2400)}
+  document.getElementById(&#x27;bell&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;notify(&#x27;3 new announcements&#x27;));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  <script>
+    window.addEventListener('message', function(e){
+      if(e.data === 'login-success'){
+        document.getElementById('loginFrame').classList.remove('active');
+        document.getElementById('dashFrame').classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
